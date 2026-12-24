@@ -1,0 +1,115 @@
+CREATE TABLE shreyaT_Author (
+    AuthorID INT PRIMARY KEY,
+    AuthorName VARCHAR(100)
+);
+
+CREATE TABLE shreyaT_Book (
+    BookID INT PRIMARY KEY,
+    ISBN VARCHAR(20),
+    Edition VARCHAR(50),
+    Title VARCHAR(150),
+    Price DECIMAL(10, 2),
+    Subjects VARCHAR(150),
+    Publisher VARCHAR(100)
+);
+
+CREATE TABLE shreyaT_BookAuthor (
+    BookID INT,
+    AuthorID INT,
+    PRIMARY KEY (BookID, AuthorID)
+);
+
+CREATE TABLE shreyaT_Member (
+    MemberID INT PRIMARY KEY,
+    FirstName VARCHAR(75),
+    LastName VARCHAR(75),
+    FullName VARCHAR(150)
+);
+
+CREATE TABLE shreyaT_MemberPhone (
+    MemberID INT,
+    PhoneNumber VARCHAR(25),
+    PRIMARY KEY (MemberID, PhoneNumber)
+);
+
+CREATE TABLE shreyaT_Staff (
+    StaffID INT PRIMARY KEY
+);
+
+CREATE TABLE shreyaT_Reservation (
+    ReservationID INT PRIMARY KEY,
+    BookID INT,
+    MemberID INT
+);
+
+CREATE TABLE shreyaT_Loan (
+    LoanID INT PRIMARY KEY,
+    BookID INT,
+    MemberID INT,
+    StaffID INT,
+    IssueDate DATE,
+    DueDate DATE,
+    ReturnDate DATE
+);
+
+CREATE TABLE shreyaT_Fine (
+    FineID INT PRIMARY KEY,
+    LoanID INT UNIQUE
+);CREATE TABLE shreyaT_Author (
+    AuthorID INT PRIMARY KEY,
+    AuthorName VARCHAR(100)
+);
+
+CREATE TABLE shreyaT_Book (
+    BookID INT PRIMARY KEY,
+    ISBN VARCHAR(20),
+    Edition VARCHAR(50),
+    Title VARCHAR(150),
+    Price DECIMAL(10, 2),
+    Subjects VARCHAR(150),
+    Publisher VARCHAR(100)
+);
+
+CREATE TABLE shreyaT_BookAuthor (
+    BookID INT,
+    AuthorID INT,
+    PRIMARY KEY (BookID, AuthorID)
+);
+
+CREATE TABLE shreyaT_Member (
+    MemberID INT PRIMARY KEY,
+    FirstName VARCHAR(75),
+    LastName VARCHAR(75),
+    FullName VARCHAR(150)
+);
+
+CREATE TABLE shreyaT_MemberPhone (
+    MemberID INT,
+    PhoneNumber VARCHAR(25),
+    PRIMARY KEY (MemberID, PhoneNumber)
+);
+
+CREATE TABLE shreyaT_Staff (
+    StaffID INT PRIMARY KEY
+);
+
+CREATE TABLE shreyaT_Reservation (
+    ReservationID INT PRIMARY KEY,
+    BookID INT,
+    MemberID INT
+);
+
+CREATE TABLE shreyaT_Loan (
+    LoanID INT PRIMARY KEY,
+    BookID INT,
+    MemberID INT,
+    StaffID INT,
+    IssueDate DATE,
+    DueDate DATE,
+    ReturnDate DATE
+);
+
+CREATE TABLE shreyaT_Fine (
+    FineID INT PRIMARY KEY,
+    LoanID INT UNIQUE
+);
