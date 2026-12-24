@@ -1,0 +1,89 @@
+CREATE TABLE shreyaT_Parent (
+    ParentID INT PRIMARY KEY,
+    ParentName VARCHAR(150),
+    Phone VARCHAR(25)
+);
+
+CREATE TABLE shreyaT_Teacher (
+    TeacherID INT PRIMARY KEY,
+    TeacherName VARCHAR(150)
+);
+
+CREATE TABLE shreyaT_Class (
+    ClassID INT PRIMARY KEY,
+    ClassTeacherID INT UNIQUE,
+    ClassName VARCHAR(50)
+);
+
+CREATE TABLE shreyaT_Section (
+    SectionID INT PRIMARY KEY,
+    ClassID INT,
+    SectionName VARCHAR(20)
+);
+
+CREATE TABLE shreyaT_Driver (
+    DriverID INT PRIMARY KEY,
+    DriverName VARCHAR(150),
+    LicenseNo VARCHAR(30)
+);
+
+CREATE TABLE shreyaT_BusRoute (
+    RouteID INT PRIMARY KEY,
+    DriverID INT,
+    RouteName VARCHAR(100)
+);
+
+CREATE TABLE shreyaT_Student (
+    StudentID INT PRIMARY KEY,
+    SectionID INT,
+    RouteID INT,
+    FirstName VARCHAR(75),
+    LastName VARCHAR(75),
+    StudentName VARCHAR(150)
+);
+
+CREATE TABLE shreyaT_ParentStudent (
+    ParentID INT,
+    StudentID INT,
+    PRIMARY KEY (ParentID, StudentID)
+);
+
+CREATE TABLE shreyaT_Subject (
+    SubjectID INT PRIMARY KEY,
+    SubjectName VARCHAR(100)
+);
+
+CREATE TABLE shreyaT_Teaches (
+    TeacherID INT,
+    SubjectID INT,
+    ClassID INT,
+    PRIMARY KEY (TeacherID, SubjectID, ClassID)
+);
+
+CREATE TABLE shreyaT_Attendance (
+    AttendanceID INT PRIMARY KEY,
+    StudentID INT,
+    AttendanceDate DATE,
+    Status VARCHAR(20)
+);
+
+CREATE TABLE shreyaT_FeePayment (
+    PaymentID INT PRIMARY KEY,
+    StudentID INT,
+    Amount DECIMAL(10, 2),
+    PaymentDate DATE
+);
+
+CREATE TABLE shreyaT_Exam (
+    ExamID INT PRIMARY KEY,
+    ExamName VARCHAR(100),
+    ExamDate DATE
+);
+
+CREATE TABLE shreyaT_Result (
+    ResultID INT PRIMARY KEY,
+    StudentID INT,
+    ExamID INT,
+    SubjectID INT,
+    Marks DECIMAL(5, 2)
+);
