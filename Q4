@@ -1,0 +1,68 @@
+CREATE TABLE shreyaT_Faculty (
+    FacultyID INT PRIMARY KEY
+);
+
+CREATE TABLE shreyaT_Department (
+    DeptID INT PRIMARY KEY,
+    FacultyID INT,
+    HeadTeacherID INT UNIQUE
+);
+
+CREATE TABLE shreyaT_Program (
+    ProgramID INT PRIMARY KEY,
+    DeptID INT
+);
+
+CREATE TABLE shreyaT_Teacher (
+    TeacherID INT PRIMARY KEY,
+    DeptID INT
+);
+
+CREATE TABLE shreyaT_Classroom (
+    RoomID INT PRIMARY KEY
+);
+
+CREATE TABLE shreyaT_Course (
+    CourseID INT PRIMARY KEY
+);
+
+CREATE TABLE shreyaT_CoursePrerequisite (
+    CourseID INT,
+    PrerequisiteID INT,
+    PRIMARY KEY (CourseID, PrerequisiteID)
+);
+
+CREATE TABLE shreyaT_TeacherCourse (
+    TeacherID INT,
+    CourseID INT,
+    PRIMARY KEY (TeacherID, CourseID)
+);
+
+CREATE TABLE shreyaT_Timetable (
+    TimetableID INT PRIMARY KEY,
+    CourseID INT,
+    RoomID INT,
+    Day VARCHAR(10),
+    StartTime TIME,
+    EndTime TIME
+);
+
+CREATE TABLE shreyaT_Examination (
+    ExamID INT PRIMARY KEY,
+    CourseID INT
+);
+
+CREATE TABLE shreyaT_Student (
+    StudentID INT PRIMARY KEY,
+    FirstName VARCHAR(75),
+    LastName VARCHAR(75),
+    StudentName VARCHAR(150)
+);
+
+CREATE TABLE shreyaT_CourseStudent (
+    CourseID INT,
+    StudentID INT,
+    Semester VARCHAR(20),
+    Grade VARCHAR(5),
+    PRIMARY KEY (CourseID, StudentID, Semester)
+);
