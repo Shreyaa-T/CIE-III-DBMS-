@@ -38,7 +38,8 @@ CREATE TABLE shreyaT_DoctorPatient (
 
 CREATE TABLE shreyaT_Appointment (
     AppointmentID INT PRIMARY KEY,
-    PatientID INT
+    PatientID INT,
+    DoctorID INT
 );
 
 CREATE TABLE shreyaT_Prescription (
