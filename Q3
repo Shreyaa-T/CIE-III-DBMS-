@@ -39,7 +39,8 @@ CREATE TABLE shreyaT_Seller (
 CREATE TABLE shreyaT_Product (
     ProductID INT PRIMARY KEY,
     CategoryID INT,
-    SellerID INT
+    SellerID INT,
+    Price DECIMAL(10, 2)
 );
 
 CREATE TABLE shreyaT_ProductImage (
