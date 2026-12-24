@@ -1,0 +1,86 @@
+CREATE TABLE shreyaT_Airline (
+    AirlineID INT PRIMARY KEY
+);
+
+CREATE TABLE shreyaT_Airport (
+    AirportCode VARCHAR(10) PRIMARY KEY
+);
+
+CREATE TABLE shreyaT_Aircraft (
+    AircraftID INT PRIMARY KEY,
+    Model VARCHAR(50)
+);
+
+CREATE TABLE shreyaT_Flight (
+    FlightID INT PRIMARY KEY,
+    AirlineID INT,
+    AircraftID INT,
+    FlightNumber VARCHAR(10),
+    DepartureAirportCode VARCHAR(10),
+    ArrivalAirportCode VARCHAR(10),
+    DepartureTime DATETIME,
+    ArrivalTime DATETIME
+);
+
+CREATE TABLE shreyaT_FlightLayover (
+    FlightID INT,
+    AirportCode VARCHAR(10),
+    PRIMARY KEY (FlightID, AirportCode)
+);
+
+CREATE TABLE shreyaT_Crew (
+    CrewID INT PRIMARY KEY,
+    CrewName VARCHAR(150),
+    Role VARCHAR(50)
+);
+
+CREATE TABLE shreyaT_FlightCrew (
+    FlightID INT,
+    CrewID INT,
+    PRIMARY KEY (FlightID, CrewID)
+);
+
+CREATE TABLE shreyaT_Passenger (
+    PassengerID INT PRIMARY KEY,
+    FirstName VARCHAR(75),
+    LastName VARCHAR(75),
+    PassengerName VARCHAR(150)
+);
+
+CREATE TABLE shreyaT_PassengerPhone (
+    PassengerID INT,
+    PhoneNumber VARCHAR(25),
+    PRIMARY KEY (PassengerID, PhoneNumber)
+);
+
+CREATE TABLE shreyaT_Booking (
+    BookingID INT PRIMARY KEY,
+    PassengerID INT,
+    FlightID INT
+);
+
+CREATE TABLE shreyaT_Seat (
+    SeatID INT PRIMARY KEY,
+    FlightID INT,
+    SeatNumber VARCHAR(10),
+    SeatClass VARCHAR(50)
+);
+
+CREATE TABLE shreyaT_Ticket (
+    TicketID INT PRIMARY KEY,
+    BookingID INT,
+    SeatID INT UNIQUE
+);
+
+CREATE TABLE shreyaT_Baggage (
+    BaggageID INT PRIMARY KEY,
+    BookingID INT,
+    Weight DECIMAL(5, 2)
+);
+
+CREATE TABLE shreyaT_Payment (
+    PaymentID INT PRIMARY KEY,
+    BookingID INT UNIQUE,
+    PaymentMethod VARCHAR(50),
+    Amount DECIMAL(10, 2)
+);
