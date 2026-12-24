@@ -1,0 +1,87 @@
+CREATE TABLE shreyaT_Theatre (
+    TheatreID INT PRIMARY KEY,
+    TheatreName VARCHAR(150),
+    Location VARCHAR(150)
+);
+
+CREATE TABLE shreyaT_Screen (
+    ScreenID INT PRIMARY KEY,
+    TheatreID INT,
+    ScreenName VARCHAR(50)
+);
+
+CREATE TABLE shreyaT_Seat (
+    SeatID INT PRIMARY KEY,
+    ScreenID INT,
+    SeatNumber VARCHAR(10),
+    SeatType VARCHAR(30)
+);
+
+CREATE TABLE shreyaT_Movie (
+    MovieID INT PRIMARY KEY,
+    Title VARCHAR(150),
+    Genre VARCHAR(50),
+    Language VARCHAR(50),
+    Duration INT
+);
+
+CREATE TABLE shreyaT_MovieCast (
+    MovieID INT,
+    CastName VARCHAR(100),
+    PRIMARY KEY (MovieID, CastName)
+);
+
+CREATE TABLE shreyaT_Show (
+    ShowID INT PRIMARY KEY,
+    MovieID INT,
+    ScreenID INT,
+    ShowDate DATE,
+    ShowTime TIME,
+    TicketPrice DECIMAL(10, 2)
+);
+
+CREATE TABLE shreyaT_Customer (
+    CustomerID INT PRIMARY KEY,
+    CustomerName VARCHAR(150),
+    Phone VARCHAR(25)
+);
+
+CREATE TABLE shreyaT_Offer (
+    OfferID INT PRIMARY KEY,
+    Description VARCHAR(200),
+    Discount DECIMAL(10, 2)
+);
+
+CREATE TABLE shreyaT_Booking (
+    BookingID INT PRIMARY KEY,
+    CustomerID INT,
+    ShowID INT,
+    OfferID INT,
+    BookingDate DATE
+);
+
+CREATE TABLE shreyaT_BookingSeat (
+    BookingID INT,
+    SeatID INT,
+    PRIMARY KEY (BookingID, SeatID)
+);
+
+CREATE TABLE shreyaT_Payment (
+    PaymentID INT PRIMARY KEY,
+    BookingID INT UNIQUE,
+    PaymentMode VARCHAR(30),
+    Amount DECIMAL(10, 2)
+);
+
+CREATE TABLE shreyaT_FoodCombo (
+    ComboID INT PRIMARY KEY,
+    ComboName VARCHAR(100),
+    Price DECIMAL(10, 2)
+);
+
+CREATE TABLE shreyaT_BookingCombo (
+    BookingID INT,
+    ComboID INT,
+    Quantity INT,
+    PRIMARY KEY (BookingID, ComboID)
+);
