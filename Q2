@@ -1,0 +1,67 @@
+CREATE TABLE shreyaT_Department (
+    DeptID INT PRIMARY KEY
+);
+
+CREATE TABLE shreyaT_Doctor (
+    DoctorID INT PRIMARY KEY,
+    DeptID INT
+);
+
+CREATE TABLE shreyaT_DoctorSpecialization (
+    DoctorID INT,
+    Specialization VARCHAR(150),
+    PRIMARY KEY (DoctorID, Specialization)
+);
+
+CREATE TABLE shreyaT_Nurse (
+    NurseID INT PRIMARY KEY,
+    DeptID INT
+);
+
+CREATE TABLE shreyaT_Room (
+    RoomID INT PRIMARY KEY
+);
+
+CREATE TABLE shreyaT_Patient (
+    PatientID INT PRIMARY KEY,
+    FirstName VARCHAR(75),
+    LastName VARCHAR(75),
+    FullName VARCHAR(150),
+    RoomID INT
+);
+
+CREATE TABLE shreyaT_DoctorPatient (
+    DoctorID INT,
+    PatientID INT,
+    PRIMARY KEY (DoctorID, PatientID)
+);
+
+CREATE TABLE shreyaT_Appointment (
+    AppointmentID INT PRIMARY KEY,
+    PatientID INT
+);
+
+CREATE TABLE shreyaT_Prescription (
+    PrescriptionID INT PRIMARY KEY,
+    AppointmentID INT UNIQUE
+);
+
+CREATE TABLE shreyaT_Medicine (
+    MedicineID INT PRIMARY KEY
+);
+
+CREATE TABLE shreyaT_PrescriptionMedicine (
+    PrescriptionID INT,
+    MedicineID INT,
+    PRIMARY KEY (PrescriptionID, MedicineID)
+);
+
+CREATE TABLE shreyaT_LabTest (
+    LabTestID INT PRIMARY KEY,
+    PatientID INT
+);
+
+CREATE TABLE shreyaT_Bill (
+    BillID INT PRIMARY KEY,
+    PatientID INT
+);
