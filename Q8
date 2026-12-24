@@ -1,0 +1,83 @@
+CREATE TABLE shreyaT_Customer (
+    CustomerID INT PRIMARY KEY,
+    FirstName VARCHAR(75),
+    LastName VARCHAR(75),
+    CustomerName VARCHAR(150)
+);
+
+CREATE TABLE shreyaT_CustomerPhone (
+    CustomerID INT,
+    PhoneNumber VARCHAR(25),
+    PRIMARY KEY (CustomerID, PhoneNumber)
+);
+
+CREATE TABLE shreyaT_Address (
+    AddressID INT PRIMARY KEY,
+    CustomerID INT,
+    Street VARCHAR(150),
+    City VARCHAR(100),
+    PostalCode VARCHAR(20)
+);
+
+CREATE TABLE shreyaT_Restaurant (
+    RestaurantID INT PRIMARY KEY,
+    RestaurantName VARCHAR(150),
+    Location VARCHAR(150)
+);
+
+CREATE TABLE shreyaT_MenuItem (
+    ItemID INT PRIMARY KEY,
+    RestaurantID INT,
+    ItemName VARCHAR(150),
+    Price DECIMAL(10, 2)
+);
+
+CREATE TABLE shreyaT_Rider (
+    RiderID INT PRIMARY KEY,
+    RiderName VARCHAR(150),
+    Phone VARCHAR(25)
+);
+
+CREATE TABLE shreyaT_Coupon (
+    CouponCode VARCHAR(30) PRIMARY KEY,
+    Discount DECIMAL(10, 2),
+    ExpiryDate DATE
+);
+
+CREATE TABLE shreyaT_Order (
+    OrderID INT PRIMARY KEY,
+    CustomerID INT,
+    RestaurantID INT,
+    AddressID INT,
+    RiderID INT,
+    CouponCode VARCHAR(30),
+    OrderDate DATE
+);
+
+CREATE TABLE shreyaT_OrderItem (
+    OrderID INT,
+    ItemID INT,
+    Quantity INT,
+    PRIMARY KEY (OrderID, ItemID)
+);
+
+CREATE TABLE shreyaT_Payment (
+    PaymentID INT PRIMARY KEY,
+    OrderID INT UNIQUE,
+    PaymentMethod VARCHAR(30),
+    Amount DECIMAL(10, 2)
+);
+
+CREATE TABLE shreyaT_Rating (
+    RatingID INT PRIMARY KEY,
+    OrderID INT UNIQUE,
+    Score INT,
+    ReviewText VARCHAR(500)
+);
+
+CREATE TABLE shreyaT_OrderStatus (
+    StatusID INT PRIMARY KEY,
+    OrderID INT,
+    StatusName VARCHAR(30),
+    StatusTime DATETIME
+);
