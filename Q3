@@ -1,0 +1,64 @@
+CREATE TABLE shreyaT_Customer (
+    CustomerID INT PRIMARY KEY,
+    Email VARCHAR(150)
+);
+
+CREATE TABLE shreyaT_CustomerPhone (
+    CustomerID INT,
+    PhoneNumber VARCHAR(25),
+    PRIMARY KEY (CustomerID, PhoneNumber)
+);
+
+CREATE TABLE shreyaT_ShippingAddress (
+    AddressID INT PRIMARY KEY,
+    CustomerID INT,
+    Street VARCHAR(150),
+    City VARCHAR(100),
+    PostalCode VARCHAR(20)
+);
+
+CREATE TABLE shreyaT_Order (
+    OrderID INT PRIMARY KEY,
+    CustomerID INT,
+    OrderDate DATE
+);
+
+CREATE TABLE shreyaT_Payment (
+    PaymentID INT PRIMARY KEY,
+    OrderID INT UNIQUE
+);
+
+CREATE TABLE shreyaT_Category (
+    CategoryID INT PRIMARY KEY
+);
+
+CREATE TABLE shreyaT_Seller (
+    SellerID INT PRIMARY KEY
+);
+
+CREATE TABLE shreyaT_Product (
+    ProductID INT PRIMARY KEY,
+    CategoryID INT,
+    SellerID INT
+);
+
+CREATE TABLE shreyaT_ProductImage (
+    ProductID INT,
+    ImageUrl VARCHAR(255),
+    PRIMARY KEY (ProductID, ImageUrl)
+);
+
+CREATE TABLE shreyaT_OrderProduct (
+    OrderID INT,
+    ProductID INT,
+    Quantity INT,
+    PRIMARY KEY (OrderID, ProductID)
+);
+
+CREATE TABLE shreyaT_Review (
+    ReviewID INT PRIMARY KEY,
+    CustomerID INT,
+    ProductID INT,
+    Rating INT,
+    ReviewText VARCHAR(500)
+);
