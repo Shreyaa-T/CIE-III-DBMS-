@@ -1,0 +1,73 @@
+CREATE TABLE shreyaT_Hotel (
+    HotelID INT PRIMARY KEY
+);
+
+CREATE TABLE shreyaT_Staff (
+    StaffID INT PRIMARY KEY,
+    HotelID INT
+);
+
+CREATE TABLE shreyaT_RoomType (
+    RoomTypeID INT PRIMARY KEY
+);
+
+CREATE TABLE shreyaT_Room (
+    RoomID INT PRIMARY KEY,
+    HotelID INT,
+    RoomTypeID INT
+);
+
+CREATE TABLE shreyaT_RoomAmenity (
+    RoomID INT,
+    Amenity VARCHAR(100),
+    PRIMARY KEY (RoomID, Amenity)
+);
+
+CREATE TABLE shreyaT_Guest (
+    GuestID INT PRIMARY KEY,
+    FirstName VARCHAR(75),
+    LastName VARCHAR(75),
+    GuestName VARCHAR(150)
+);
+
+CREATE TABLE shreyaT_GuestPhone (
+    GuestID INT,
+    PhoneNumber VARCHAR(25),
+    PRIMARY KEY (GuestID, PhoneNumber)
+);
+
+CREATE TABLE shreyaT_Reservation (
+    ReservationID INT PRIMARY KEY,
+    GuestID INT,
+    CheckInDate DATE,
+    CheckOutDate DATE
+);
+
+CREATE TABLE shreyaT_ReservationRoom (
+    ReservationID INT,
+    RoomID INT,
+    PRIMARY KEY (ReservationID, RoomID)
+);
+
+CREATE TABLE shreyaT_Service (
+    ServiceID INT PRIMARY KEY,
+    ServiceName VARCHAR(100)
+);
+
+CREATE TABLE shreyaT_ReservationService (
+    ReservationID INT,
+    ServiceID INT,
+    PRIMARY KEY (ReservationID, ServiceID)
+);
+
+CREATE TABLE shreyaT_Invoice (
+    InvoiceID INT PRIMARY KEY,
+    ReservationID INT UNIQUE
+);
+
+CREATE TABLE shreyaT_Payment (
+    PaymentID INT PRIMARY KEY,
+    InvoiceID INT UNIQUE,
+    PaymentMethod VARCHAR(50),
+    Amount DECIMAL(10, 2)
+);
